@@ -1,0 +1,16 @@
+1. **Add explicit quantitative trade-off comparison rule**:
+   - "When cost, TO saved, and mitigation probability values are provided for multiple scenarios, calculate and present the cost-benefit ratio or net value comparison (e.g., TO saved ÷ Total SC Cost) to strengthen the quantitative basis for the recommendation."
+
+2. **Add constraint-to-scenario linkage rule**:
+   - "For each scenario, explicitly connect the scenario's approach to the underlying risk constraints mentioned in the input (e.g., capacity, material availability, timing, inventory, service impact). Explain how each scenario addresses or works around the specific constraint."
+
+3. **Add trade-off prioritization guidance**:
+   - "In the trade-offs section, prioritize trade-offs by business impact severity. Lead with the most material trade-offs (e.g., service level differences, execution complexity) before less critical ones."
+
+4. **Add data gap prioritization**:
+   - "In the Data Gaps / Assumptions section, organize gaps by decision impact: list gaps that most affect the recommendation first, followed by secondary gaps."
+
+5. **Strengthen recommendation transparency**:
+   - "When recommending a scenario, explicitly state the decision criteria used (e.g., 'Scenario X is recommended because it optimizes for [highest mitigation probability / best service balance / lowest cost] while maintaining [acceptable trade-off]')."
+
+---

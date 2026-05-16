@@ -1,0 +1,21 @@
+{
+    "openai_risk_presenter_agent": {
+        "input_tokens": 1093,
+        "output_tokens": 2469,
+        "total_tokens": 3562
+    },
+    "claude_dynamic_qa_tester": {
+        "input_tokens": 6093,
+        "output_tokens": 7205,
+        "total_tokens": 13298
+    },
+    "grand_total": {
+        "input_tokens": 7186,
+        "output_tokens": 9674,
+        "total_tokens": 16860
+    },
+    "cost_calculation_note": {
+        "note": "Use separate input and output token counts for pricing because model providers usually price input and output tokens differently.",
+        "formula": "total_cost = openai_input_tokens * openai_input_rate + openai_output_tokens * openai_output_rate + claude_input_tokens * claude_input_rate + claude_output_tokens * claude_output_rate"
+    }
+}

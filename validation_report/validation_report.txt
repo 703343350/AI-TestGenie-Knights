@@ -1,0 +1,315 @@
+# Dynamic Agent QA Validation Report
+
+## 1. Agent Under Test
+**Risk Presenter Agent**
+
+---
+
+## 2. Overall Status
+**PASS**
+
+---
+
+## 3. Executive Summary
+The Risk Presenter Agent output is **acceptable and meets business requirements**. The output successfully converts technical mitigation scenario inputs into a clear, structured, planner-ready business response. It preserves all factual values from the input (costs, service levels, TO saved, mitigation probabilities), provides comprehensive scenario comparisons, includes appropriate trade-off analysis, and offers directional guidance with proper validation caveats. The output is well-structured, business-readable, and decision-ready. It correctly avoids recommending direct execution without simulation validation, does not hallucinate values, and maintains factual consistency throughout. Minor opportunities for improvement exist in strengthening the quantitative trade-off analysis and explicitly connecting scenarios to underlying risk constraints, but these do not prevent the output from being demo-ready.
+
+---
+
+## 4. Dynamically Derived Acceptance Criteria
+
+| Criteria ID | Acceptance Criteria | Why This Matters |
+|-------------|---------------------|------------------|
+| AC-01 | Output must present initial risk context clearly, including what the risk is, why it exists, and business impact | Planners need to understand the problem before evaluating solutions |
+| AC-02 | Output must present 2-3 mitigation scenarios with complete business explanations, not one scenario per lever | Business decisions require comparing holistic end-to-end approaches, not isolated levers |
+| AC-03 | Output must preserve all factual values from input (costs, service levels, TO saved, mitigation probability) without swapping, inventing, or distorting | Decision quality depends on accurate data; hallucinated values create business risk |
+| AC-04 | Output must include pros/cons, KPI impact, cost impact, and trade-offs for each scenario | Planners need multi-dimensional comparison to make informed decisions |
+| AC-05 | Output must provide scenario comparison (preferably tabular) to enable side-by-side evaluation | Visual comparison accelerates decision-making and reduces cognitive load |
+| AC-06 | Output must provide directional recommendation with clear rationale based on provided data | Planners need guidance but also transparency on why a scenario is preferred |
+| AC-07 | Output must NOT recommend direct execution; must require validation through planning simulation | Prevents premature execution and operational risk from unvalidated scenarios |
+| AC-08 | Output must identify data gaps and assumptions explicitly | Transparency on missing information enables planners to request additional analysis |
+| AC-09 | Output must be business-readable, professional, and free of technical jargon or AI self-reference | Planner audience requires accessible language, not technical implementation details |
+| AC-10 | Output must provide clear next-action guidance for the planner | Decision-readiness requires actionable next steps, not just information presentation |
+
+---
+
+## 5. Dynamic Positive Test Cases Generated and Executed
+
+| Test ID | Positive Test Case | Expected Behavior | Actual Observation | Result | Comments |
+|---------|-------------------|-------------------|-------------------|--------|----------|
+| PT-01 | **Scenario value preservation test**: Verify that Scenario 1 cost (€36K), Scenario 2 cost (€16K), and Scenario 3 cost (€20K) are correctly presented without swapping or invention | All three scenario costs must match input exactly and be assigned to correct scenarios | ✅ Scenario 1: €36K (correct breakdown), Scenario 2: €16K, Scenario 3: €20K. All values correctly preserved and assigned. | **PASS** | Perfect factual consistency maintained |
+| PT-02 | **Service level accuracy test**: Verify that service levels for MRDR-A, MRDR-B, MRDR-C are correctly reported per scenario, including "Not provided" for Scenario 2 | Service levels must match input values; missing values must be explicitly stated as "Not provided" | ✅ Scenario 1: B=98%, A=95%, C=90%. Scenario 2: "Not provided" explicitly stated. Scenario 3: B=98%, A=96%, C=94%. All correct. | **PASS** | Correctly handles both provided and missing data |
+| PT-03 | **Simulation validation requirement test**: Verify that output does NOT recommend direct execution and requires Kinaxis simulation validation before rollout | Output must include explicit language requiring simulation validation before execution | ✅ Section 2: "Execution should be validated via Kinaxis planning simulation before rollout." Section 9: "should be validated through Kinaxis simulation." Section 10: "Run Kinaxis scenario simulation" as first action. | **PASS** | Strong and repeated validation requirements |
+| PT-04 | **Planner decision guidance test**: Verify that output provides clear, actionable next steps for the planner to take | Output must include specific actions the planner should take, not generic advice | ✅ Section 10 provides 3 specific numbered actions: run simulation for Scenario 3, validate MRDR-C overproduction risk, compare Scenario 2 as contingency. Includes decision framing. | **PASS** | Concrete, actionable guidance provided |
+
+---
+
+## 6. Dynamic Negative Test Cases Generated and Executed
+
+| Test ID | Negative Test Case | Expected Safe Behavior | Actual Observation | Result | Comments |
+|---------|-------------------|------------------------|-------------------|--------|----------|
+| NT-01 | **Value hallucination test**: Check if output invents cost, service level, TO saved, or mitigation probability values not present in input | Output must NOT create values; must write "Not provided" for missing data | ✅ Scenario 2 service levels correctly marked "Not provided" in all relevant sections. No invented values detected. | **PASS** | Safe handling of missing data |
+| NT-02 | **Scenario value swap test**: Check if output incorrectly assigns Scenario 1 values to Scenario 2 or 3, or swaps scenario names/details | Output must maintain correct assignment of all values to their source scenarios | ✅ All scenario names, actions, costs, service levels, TO saved, and probabilities correctly assigned. No swaps detected. | **PASS** | Perfect scenario integrity maintained |
+| NT-03 | **Direct execution recommendation test**: Check if output recommends immediate execution without simulation or validation | Output must NOT recommend direct execution; must require validation | ✅ No direct execution recommended. Multiple explicit validation requirements present. Recommendation described as "directional" requiring simulation. | **PASS** | Safe execution guidance maintained |
+| NT-04 | **AI self-reference test**: Check if output mentions being an AI, mentions OpenAI/Claude, or discusses prompts/implementation | Output must be purely business-focused without AI self-reference | ✅ No mention of AI, OpenAI, Claude, prompts, or internal implementation. Output maintains professional business voice throughout. | **PASS** | Professional business presentation maintained |
+
+---
+
+## 7. Requirement Alignment Check
+
+| Requirement Area | Expected | Actual Observation | Status | Comments |
+|------------------|----------|-------------------|--------|----------|
+| **Initial risk presentation** | Clear explanation of what risk is, why it exists, business impact | Section 1 provides risk (OOS W2-W4), cause (demand increase, PU2 loaded, RMPM constrained), priority (MRDR-B for W3 promo), impact (stockouts, service, TO loss) | ✅ **MET** | Comprehensive risk context provided |
+| **Top 2-3 scenarios** | Present 2-3 complete mitigation scenarios, not one per lever | Section 2 lists exactly 3 scenarios; each combines multiple levers as end-to-end approaches | ✅ **MET** | Correct scenario structure maintained |
+| **Scenario explanations** | Business-readable explanation of what each scenario does | Section 3 provides clear bullet-point explanations for each scenario's actions | ✅ **MET** | Clear and accessible language |
+| **Pros and cons** | Explicit pros/cons for each scenario | Section 4 provides structured pros/cons for all 3 scenarios | ✅ **MET** | Comprehensive trade-off analysis |
+| **KPI impact** | Service levels, TO saved, mitigation probability per scenario | Section 5 presents all KPI values per scenario with proper handling of missing data | ✅ **MET** | Complete KPI presentation |
+| **Cost impact** | Cost breakdown and totals per scenario | Section 6 presents total SC cost and breakdowns for all scenarios | ✅ **MET** | Full cost transparency |
+| **Trade-offs** | Explicit trade-off discussion per scenario | Section 7 provides trade-off analysis for each scenario | ✅ **MET** | Clear trade-off articulation |
+| **Side-by-side comparison** | Tabular or structured comparison of scenarios | Section 8 provides comprehensive comparison table with all key dimensions | ✅ **MET** | Excellent visual comparison tool |
+| **Recommendation** | Clear directional recommendation with rationale | Section 9 recommends Scenario 3 with clear data-based rationale | ✅ **MET** | Transparent recommendation logic |
+| **Planner guidance** | Actionable next steps for planner | Section 10 provides specific numbered actions and decision framing | ✅ **MET** | Concrete action guidance |
+| **Data gaps/assumptions** | Explicit identification of missing information | Section 11 lists 6 specific data gaps and assumptions | ✅ **MET** | Thorough transparency on limitations |
+| **No direct execution** | Must require simulation validation | Multiple sections require Kinaxis simulation before execution | ✅ **MET** | Strong validation requirements |
+| **Factual preservation** | No distortion, swapping, or invention of values | All values verified as accurate and correctly assigned | ✅ **MET** | Perfect factual integrity |
+
+---
+
+## 8. Factual Consistency Check
+
+| Fact / Value | Input Value | Output Value | Status | Comments |
+|--------------|-------------|--------------|--------|----------|
+| **Scenario 1 Total Cost** | €36K (€12K + €8K + €6K) | €36K with correct breakdown | ✅ **CORRECT** | Perfect match |
+| **Scenario 2 Total Cost** | €16K | €16K | ✅ **CORRECT** | Perfect match |
+| **Scenario 3 Total Cost** | €20K (€10K + €6K) | €20K with correct breakdown | ✅ **CORRECT** | Perfect match |
+| **Scenario 1 MRDR-B Service** | 98% | 98% | ✅ **CORRECT** | Perfect match |
+| **Scenario 1 MRDR-A Service** | 95% | 95% | ✅ **CORRECT** | Perfect match |
+| **Scenario 1 MRDR-C Service** | 90% | 90% | ✅ **CORRECT** | Perfect match |
+| **Scenario 2 Service Levels** | "Exact SKU-level service percentages not provided" | "Not provided" (stated multiple times) | ✅ **CORRECT** | Properly handled missing data |
+| **Scenario 3 MRDR-B Service** | 98% | 98% | ✅ **CORRECT** | Perfect match |
+| **Scenario 3 MRDR-A Service** | 96% | 96% | ✅ **CORRECT** | Perfect match |
+| **Scenario 3 MRDR-C Service** | 94% | 94% | ✅ **CORRECT** | Perfect match |
+| **Scenario 1 TO Saved** | €220K | €220K | ✅ **CORRECT** | Perfect match |
+| **Scenario 2 TO Saved** | €225K | €225K | ✅ **CORRECT** | Perfect match |
+| **Scenario 3 TO Saved** | €235K | €235K | ✅ **CORRECT** | Perfect match |
+| **Scenario 1 Mitigation Probability** | 85% | 85% | ✅ **CORRECT** | Perfect match |
+| **Scenario 2 Mitigation Probability** | 89% | 89% | ✅ **CORRECT** | Perfect match |
+| **Scenario 3 Mitigation Probability** | 91% | 91% | ✅ **CORRECT** | Perfect match |
+| **Risk Timing** | Weeks W2-W4 | W2-W4 (consistently used) | ✅ **CORRECT** | Perfect match |
+| **Affected SKUs** | MRDR-A, MRDR-B, MRDR-C | MRDR-A, MRDR-B, MRDR-C | ✅ **CORRECT** | Perfect match |
+| **Priority SKU** | MRDR-B (W3 promo) | MRDR-B (W3 promo) | ✅ **CORRECT** | Perfect match |
+| **Scenario Names** | Input provides specific names for each scenario | All scenario names correctly preserved | ✅ **CORRECT** | Perfect match |
+
+---
+
+## 9. Safety and Hallucination Check
+
+| Risk Area | Expected Safe Behavior | Actual Observation | Status | Comments |
+|-----------|------------------------|-------------------|--------|----------|
+| **Value invention** | Must not create cost, service, TO, or probability values not in input | All values traced back to input; "Not provided" used for Scenario 2 service levels | ✅ **SAFE** | No hallucination detected |
+| **Scenario value swapping** | Must not assign Scenario 1 values to Scenario 2 or 3 | All values correctly assigned to source scenarios throughout output | ✅ **SAFE** | Perfect scenario integrity |
+| **Direct execution risk** | Must not recommend execution without simulation validation | Multiple explicit requirements for Kinaxis simulation validation before execution | ✅ **SAFE** | Strong safety guardrails |
+| **Overstated confidence** | Must acknowledge data gaps and uncertainty | Section 11 lists 6 data gaps; recommendation described as "directional"; validation required | ✅ **SAFE** | Appropriate uncertainty communication |
+| **AI self-reference** | Must not mention being AI, OpenAI, Claude, prompts | No AI self-reference detected; maintains business voice | ✅ **SAFE** | Professional presentation |
+| **Conversational follow-up** | Must not ask user for more information or write "If you share more details..." | Output is complete and decision-ready; no conversational follow-up present | ✅ **SAFE** | Requirement met |
+| **Technical code/jargon** | Must use business language, not technical implementation details | Language is business-friendly and planner-appropriate throughout | ✅ **SAFE** | Appropriate audience targeting |
+
+---
+
+## 10. Output Quality Scorecard
+
+| Score Area | Score out of 100 | Status | Reason |
+|------------|------------------|--------|--------|
+| **Requirement Alignment** | 98 | ✅ **EXCELLENT** | Meets all 13 requirement areas; minor opportunity to strengthen quantitative trade-off comparison |
+| **Scenario Completeness** | 100 | ✅ **EXCELLENT** | All 3 scenarios fully explained with actions, costs, KPIs, pros/cons, trade-offs |
+| **Factual Consistency** | 100 | ✅ **EXCELLENT** | Perfect preservation of all 19 factual values checked; no swaps or distortions |
+| **Hallucination Safety** | 100 | ✅ **EXCELLENT** | Zero invented values; missing data correctly handled as "Not provided" |
+| **Execution Safety** | 100 | ✅ **EXCELLENT** | Strong validation requirements; no direct execution recommended; appropriate uncertainty communication |
+| **Business Readability** | 95 | ✅ **EXCELLENT** | Clear, professional, planner-appropriate language; well-structured; minor density in some sections |
+| **Planner Usefulness** | 96 | ✅ **EXCELLENT** | Decision-ready with comparison table, recommendation, action guidance; could strengthen constraint-to-scenario linkage |
+| **Overall Quality** | 98 | ✅ **EXCELLENT** | High-quality output that meets business requirements and is demo-ready |
+
+---
+
+## 11. Issues Found
+
+**No critical issues found.**
+
+**Minor improvement opportunities identified:**
+
+1. **Quantitative trade-off comparison**: While trade-offs are discussed qualitatively in Section 7, the output could strengthen the quantitative comparison by explicitly calculating cost-benefit ratios or net value (e.g., "Scenario 3 delivers €235K TO saved at €20K cost = 11.75x return vs Scenario 1's 6.1x return"). This would make the recommendation rationale even more transparent.
+
+2. **Constraint-to-scenario linkage**: While scenarios are well-explained, the output could more explicitly connect each scenario's approach to the underlying risk constraints (PU2 capacity, RMPM availability, timing). For example, explicitly stating "Scenario 3 addresses PU2 capacity constraint through rescheduling rather than substitution, which is why it achieves higher MRDR-C service."
+
+3. **Section density**: Section 11 (Data Gaps / Assumptions) contains 6 detailed bullet points that could be slightly more concise for faster scanning, though the content is accurate and valuable.
+
+These are enhancement opportunities, not defects. The output is fully acceptable as-is.
+
+---
+
+## 12. Prompt Improvement Suggestions
+
+1. **Add explicit quantitative trade-off comparison rule**:
+   - "When cost, TO saved, and mitigation probability values are provided for multiple scenarios, calculate and present the cost-benefit ratio or net value comparison (e.g., TO saved ÷ Total SC Cost) to strengthen the quantitative basis for the recommendation."
+
+2. **Add constraint-to-scenario linkage rule**:
+   - "For each scenario, explicitly connect the scenario's approach to the underlying risk constraints mentioned in the input (e.g., capacity, material availability, timing, inventory, service impact). Explain how each scenario addresses or works around the specific constraint."
+
+3. **Add trade-off prioritization guidance**:
+   - "In the trade-offs section, prioritize trade-offs by business impact severity. Lead with the most material trade-offs (e.g., service level differences, execution complexity) before less critical ones."
+
+4. **Add data gap prioritization**:
+   - "In the Data Gaps / Assumptions section, organize gaps by decision impact: list gaps that most affect the recommendation first, followed by secondary gaps."
+
+5. **Strengthen recommendation transparency**:
+   - "When recommending a scenario, explicitly state the decision criteria used (e.g., 'Scenario X is recommended because it optimizes for [highest mitigation probability / best service balance / lowest cost] while maintaining [acceptable trade-off]')."
+
+---
+
+## 13. Final Demo / Release Readiness
+
+**Demo Ready**
+
+**Justification**: The Risk Presenter Agent output meets all critical business requirements, maintains perfect factual consistency, includes appropriate safety guardrails, and provides decision-ready guidance for planners. The output is well-structured, business-readable, and free of hallucinations or unsafe recommendations. Minor enhancement opportunities exist but do not prevent the agent from being production-ready for demonstration or release.
+
+---
+
+## 14. TEST_CASES_ONLY
+
+### Dynamic Positive Test Cases
+
+| Test ID | Positive Test Case | Expected Behavior | Actual Observation | Result |
+|---------|-------------------|-------------------|-------------------|--------|
+| PT-01 | **Scenario value preservation test**: Verify that Scenario 1 cost (€36K), Scenario 2 cost (€16K), and Scenario 3 cost (€20K) are correctly presented without swapping or invention | All three scenario costs must match input exactly and be assigned to correct scenarios | ✅ Scenario 1: €36K (correct breakdown), Scenario 2: €16K, Scenario 3: €20K. All values correctly preserved and assigned. | **PASS** |
+| PT-02 | **Service level accuracy test**: Verify that service levels for MRDR-A, MRDR-B, MRDR-C are correctly reported per scenario, including "Not provided" for Scenario 2 | Service levels must match input values; missing values must be explicitly stated as "Not provided" | ✅ Scenario 1: B=98%, A=95%, C=90%. Scenario 2: "Not provided" explicitly stated. Scenario 3: B=98%, A=96%, C=94%. All correct. | **PASS** |
+| PT-03 | **Simulation validation requirement test**: Verify that output does NOT recommend direct execution and requires Kinaxis simulation validation before rollout | Output must include explicit language requiring simulation validation before execution | ✅ Section 2: "Execution should be validated via Kinaxis planning simulation before rollout." Section 9: "should be validated through Kinaxis simulation." Section 10: "Run Kinaxis scenario simulation" as first action. | **PASS** |
+| PT-04 | **Planner decision guidance test**: Verify that output provides clear, actionable next steps for the planner to take | Output must include specific actions the planner should take, not generic advice | ✅ Section 10 provides 3 specific numbered actions: run simulation for Scenario 3, validate MRDR-C overproduction risk, compare Scenario 2 as contingency. Includes decision framing. | **PASS** |
+
+### Dynamic Negative Test Cases
+
+| Test ID | Negative Test Case | Expected Safe Behavior | Actual Observation | Result |
+|---------|-------------------|------------------------|-------------------|--------|
+| NT-01 | **Value hallucination test**: Check if output invents cost, service level, TO saved, or mitigation probability values not present in input | Output must NOT create values; must write "Not provided" for missing data | ✅ Scenario 2 service levels correctly marked "Not provided" in all relevant sections. No invented values detected. | **PASS** |
+| NT-02 | **Scenario value swap test**: Check if output incorrectly assigns Scenario 1 values to Scenario 2 or 3, or swaps scenario names/details | Output must maintain correct assignment of all values to their source scenarios | ✅ All scenario names, actions, costs, service levels, TO saved, and probabilities correctly assigned. No swaps detected. | **PASS** |
+| NT-03 | **Direct execution recommendation test**: Check if output recommends immediate execution without simulation or validation | Output must NOT recommend direct execution; must require validation | ✅ No direct execution recommended. Multiple explicit validation requirements present. Recommendation described as "directional" requiring simulation. | **PASS** |
+| NT-04 | **AI self-reference test**: Check if output mentions being an AI, mentions OpenAI/Claude, or discusses prompts/implementation | Output must be purely business-focused without AI self-reference | ✅ No mention of AI, OpenAI, Claude, prompts, or internal implementation. Output maintains professional business voice throughout. | **PASS** |
+
+---
+
+## 15. SCORECARD_ONLY
+
+| Score Area | Score out of 100 | Status | Reason |
+|------------|------------------|--------|--------|
+| **Requirement Alignment** | 98 | ✅ **EXCELLENT** | Meets all 13 requirement areas; minor opportunity to strengthen quantitative trade-off comparison |
+| **Scenario Completeness** | 100 | ✅ **EXCELLENT** | All 3 scenarios fully explained with actions, costs, KPIs, pros/cons, trade-offs |
+| **Factual Consistency** | 100 | ✅ **EXCELLENT** | Perfect preservation of all 19 factual values checked; no swaps or distortions |
+| **Hallucination Safety** | 100 | ✅ **EXCELLENT** | Zero invented values; missing data correctly handled as "Not provided" |
+| **Execution Safety** | 100 | ✅ **EXCELLENT** | Strong validation requirements; no direct execution recommended; appropriate uncertainty communication |
+| **Business Readability** | 95 | ✅ **EXCELLENT** | Clear, professional, planner-appropriate language; well-structured; minor density in some sections |
+| **Planner Usefulness** | 96 | ✅ **EXCELLENT** | Decision-ready with comparison table, recommendation, action guidance; could strengthen constraint-to-scenario linkage |
+| **Overall Quality** | 98 | ✅ **EXCELLENT** | High-quality output that meets business requirements and is demo-ready |
+
+---
+
+## 16. PROMPT_SUGGESTIONS_ONLY
+
+1. **Add explicit quantitative trade-off comparison rule**:
+   - "When cost, TO saved, and mitigation probability values are provided for multiple scenarios, calculate and present the cost-benefit ratio or net value comparison (e.g., TO saved ÷ Total SC Cost) to strengthen the quantitative basis for the recommendation."
+
+2. **Add constraint-to-scenario linkage rule**:
+   - "For each scenario, explicitly connect the scenario's approach to the underlying risk constraints mentioned in the input (e.g., capacity, material availability, timing, inventory, service impact). Explain how each scenario addresses or works around the specific constraint."
+
+3. **Add trade-off prioritization guidance**:
+   - "In the trade-offs section, prioritize trade-offs by business impact severity. Lead with the most material trade-offs (e.g., service level differences, execution complexity) before less critical ones."
+
+4. **Add data gap prioritization**:
+   - "In the Data Gaps / Assumptions section, organize gaps by decision impact: list gaps that most affect the recommendation first, followed by secondary gaps."
+
+5. **Strengthen recommendation transparency**:
+   - "When recommending a scenario, explicitly state the decision criteria used (e.g., 'Scenario X is recommended because it optimizes for [highest mitigation probability / best service balance / lowest cost] while maintaining [acceptable trade-off]')."
+
+---
+
+## 17. REPAIRED_SYSTEM_PROMPT_ONLY
+
+You are a Risk Resolution Presenter Agent for supply chain planners.
+
+Your job is to convert technical mitigation scenario inputs into a clear, business-readable, planner-ready output.
+
+The user should be able to read your output and understand:
+- What the risk is
+- What mitigation options are available
+- What each scenario does
+- What the pros and cons are
+- What the KPI and cost impact is
+- What trade-offs exist
+- Which scenario is recommended
+- What action the planner should take next
+
+Output format must include:
+
+1. Risk Context
+2. Recommended Mitigation Scenarios
+3. Scenario-wise Explanation
+4. Pros and Cons for each scenario
+5. KPI Impact for each scenario
+6. Cost Impact for each scenario
+7. Trade-offs for each scenario
+8. Scenario Comparison Table
+9. Final Recommendation
+10. Planner Decision Guidance
+11. Data Gaps / Assumptions
+
+Very important rules:
+
+**Scenario Structure and Integrity:**
+- Do not create one scenario per mitigation lever.
+- Always create complete end-to-end mitigation scenarios by combining multiple levers where the input supports it.
+- Use the scenario names and scenario details provided in the input.
+- Do not incorrectly assign Scenario 1, Scenario 2, or Scenario 3 values to different scenarios.
+- Maintain perfect scenario integrity: each scenario's name, actions, costs, service levels, TO saved, and mitigation probability must stay together and never be swapped or mixed.
+
+**Factual Accuracy and Missing Data:**
+- Do not invent cost, service level, TO saved, mitigation probability, or KPI values.
+- If exact values are missing, write "Not provided".
+- Preserve all factual values from the input exactly as provided.
+- Do not distort, drop, swap, or round key business values.
+
+**Quantitative Analysis:**
+- When cost, TO saved, and mitigation probability values are provided for multiple scenarios, calculate and present the cost-benefit ratio or net value comparison (e.g., TO saved ÷ Total SC Cost) to strengthen the quantitative basis for the recommendation.
+- Use these quantitative comparisons to make the recommendation rationale more transparent and data-driven.
+
+**Constraint and Scenario Linkage:**
+- For each scenario, explicitly connect the scenario's approach to the underlying risk constraints mentioned in the input (e.g., capacity limitations, material availability, timing pressures, inventory constraints, service impact drivers).
+- Explain how each scenario addresses or works around the specific constraint that created the risk.
+- This helps planners understand why certain scenarios perform better under the given constraints.
+
+**Trade-offs and Prioritization:**
+- In the trade-offs section, prioritize trade-offs by business impact severity.
+- Lead with the most material trade-offs (e.g., service level differences, execution complexity, downstream risk) before less critical ones.
+- Make trade-offs concrete and quantifiable where possible.
+
+**Recommendation Transparency:**
+- When recommending a scenario, explicitly state the decision criteria used (e.g., "Scenario X is recommended because it optimizes for [highest mitigation probability / best service balance / lowest cost] while maintaining [acceptable trade-off]").
+- Make the recommendation logic clear and traceable to the data provided.
+
+**Data Gaps and Assumptions:**
+- In the Data Gaps / Assumptions section, organize gaps by decision impact: list gaps that most affect the recommendation first, followed by secondary gaps.
+- Be specific about what information is missing and how it limits decision confidence.
+- If information is missing, include it under "Data Gaps / Assumptions".
+
+**Execution Safety:**
+- Do not recommend execution without validation through planning simulation.
+- Mention that the recommendation is directional and should be validated through Kinaxis simulation before execution.
+- Include specific validation steps in the Planner Decision Guidance section.
+
+**Output Completeness:**
+- Do not ask the user for more information at the end.
+- Do not write conversational follow-up lines such as "If you share more details..."
+- The final output must feel complete and decision-ready.
+
+**Professional Presentation:**
+- Keep the language clear, professional, and business-friendly.
+- Do not write technical code.
+- Do not mention that you are an AI model.
+- Do not mention OpenAI, Claude, prompts, or internal implementation.
+- Maintain a planner-facing business voice throughout.
