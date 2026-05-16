@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 import boto3
 
 from main import MITIGATION_INPUT, SYSTEM_PROMPT, generate_mitigation_output
+from security_layer import detect_prompt_injection
 
 
 # =========================
@@ -296,24 +297,43 @@ def save_validation_report(report_text: str) -> None:
 
 if __name__ == "__main__":
     print("\nGenerating mitigation output using OpenAI agent...")
+    
+    security_result_input = detect_prompt_injection(MITIGATION_INPUT)
+    print("INPUT RISK:", security_result_input)
+    
+    if security_result_input["risk_level"] in ["HIGH", "MEDIUM"]:
+        print("\n🚨 BLOCKED: Prompt injection detected. Not sending to LLM.\n")
+        mitigation_output = "Request blocked due to security policy."
+    else:
+        mitigation_output = generate_mitigation_output(MITIGATION_INPUT)
 
-    mitigation_output = generate_mitigation_output(MITIGATION_INPUT)
+        ## security layer
+       
+        security_result_output = detect_prompt_injection(mitigation_output)
 
-    print("\n========== MITIGATION AGENT OUTPUT ==========\n")
-    print(mitigation_output)
+        print("\n========== SECURITY ANALYSIS ==========\n")
+       
+        print("OUTPUT RISK:", security_result_output)
 
-    print("\nSending mitigation output to Claude for test generation and validation...")
+        # 3. DECISION LOGIC (optional but recommended)
+        if security_result_output["risk_level"] == "HIGH":
+            print("\n⚠️ HIGH SECURITY RISK DETECTED IN OUTPUT")
+        else:
+            print("\n========== MITIGATION AGENT OUTPUT ==========\n")
+            print(mitigation_output)
 
-    validation_prompt = build_claude_validation_prompt(
-        mitigation_input=MITIGATION_INPUT,
-        mitigation_prompt=SYSTEM_PROMPT,
-        mitigation_output=mitigation_output,
-        expected_reference_output=EXPECTED_REFERENCE_OUTPUT
-    )
+            print("\nSending mitigation output to Claude for test generation and validation...")
 
-    validation_report = call_claude(validation_prompt)
+            validation_prompt = build_claude_validation_prompt(
+                mitigation_input=MITIGATION_INPUT,
+                mitigation_prompt=SYSTEM_PROMPT,
+                mitigation_output=mitigation_output,
+                expected_reference_output=EXPECTED_REFERENCE_OUTPUT
+            )
 
-    print("\n========== CLAUDE VALIDATION REPORT ==========\n")
-    print(validation_report)
+            validation_report = call_claude(validation_prompt)
 
-    save_validation_report(validation_report)
+            print("\n========== CLAUDE VALIDATION REPORT ==========\n")
+            print(validation_report)
+
+            save_validation_report(validation_report)
