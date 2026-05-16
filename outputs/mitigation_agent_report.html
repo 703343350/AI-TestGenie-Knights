@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mitigation Agent Report</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #eef2f7;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+        }
+
+        .page {
+            max-width: 1250px;
+            margin: 35px auto;
+            background: #ffffff;
+            border-radius: 22px;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 38px 46px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        .hero p {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #dbeafe;
+        }
+
+        .content {
+            padding: 38px 46px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+        }
+
+        .kpi-title {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-value {
+            font-size: 34px;
+            font-weight: bold;
+            color: #1d4ed8;
+            margin-top: 10px;
+        }
+
+        .kpi-subtitle {
+            color: #334155;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin: 28px 0;
+        }
+
+        .chart-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .chart-card h3 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .bar-row {
+            margin: 18px 0;
+        }
+
+        .bar-label {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #334155;
+        }
+
+        .bar-track {
+            background: #e5e7eb;
+            height: 28px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            background: linear-gradient(90deg, #2563eb, #06b6d4);
+            height: 100%;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            box-sizing: border-box;
+            min-width: 45px;
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-top: 38px;
+            padding-left: 14px;
+            border-left: 6px solid #2563eb;
+            font-size: 25px;
+        }
+
+        h3 {
+            color: #0f766e;
+            margin-top: 28px;
+            font-size: 20px;
+        }
+
+        p {
+            font-size: 15.5px;
+            line-height: 1.75;
+        }
+
+        ul {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 30px;
+        }
+
+        li {
+            margin: 8px 0;
+            line-height: 1.65;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 22px 0;
+            font-size: 14px;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #1e40af;
+            color: white;
+            text-align: left;
+            padding: 13px;
+        }
+
+        td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        strong {
+            color: #111827;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 34px 0;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding: 24px 46px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 13px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .charts-grid,
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="hero">
+            <h1>Mitigation Recommendation Agent Report</h1>
+            <p>AI-generated scenario explanation, KPI analysis, cost comparison, trade-offs, and planner guidance.</p>
+        </div>
+
+        <div class="content">
+            <div class="badge">AI TestGenie Knights | Planner Ready Output</div>
+
+            
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-title">Best TO Saved</div>
+            <div class="kpi-value">€235K</div>
+            <div class="kpi-subtitle">Rescheduling + Short-Term Labor + Stock Rebalancing</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-title">Lowest Cost</div>
+            <div class="kpi-value">€16K</div>
+            <div class="kpi-subtitle">Use Back-Up Line with Extra Shift + Prioritize Critical SKUs</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-title">Highest Probability</div>
+            <div class="kpi-value">91%</div>
+            <div class="kpi-subtitle">Rescheduling + Short-Term Labor + Stock Rebalancing</div>
+        </div>
+    </div>
+    <div class="charts-grid">
+    <div class="chart-card">
+        <h3>TO Saved by Scenario</h3>
+        
+        <div class="bar-row">
+            <div class="bar-label">Re-prioritize + Transship + SKU Substitution</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:94%;">
+                    220K
+                </div>
+            </div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">Use Back-Up Line with Extra Shift + Prioritize Critical SKUs</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:96%;">
+                    225K
+                </div>
+            </div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">Rescheduling + Short-Term Labor + Stock Rebalancing</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:100%;">
+                    235K
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="chart-card">
+        <h3>Total SC Cost by Scenario</h3>
+        
+        <div class="bar-row">
+            <div class="bar-label">Re-prioritize + Transship + SKU Substitution</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:100%;">
+                    36K
+                </div>
+            </div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">Use Back-Up Line with Extra Shift + Prioritize Critical SKUs</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:44%;">
+                    16K
+                </div>
+            </div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">Rescheduling + Short-Term Labor + Stock Rebalancing</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:56%;">
+                    20K
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="chart-card">
+        <h3>Mitigation Probability by Scenario</h3>
+        
+        <div class="bar-row">
+            <div class="bar-label">Re-prioritize + Transship + SKU Substitution</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:93%;">
+                    85%
+                </div>
+            </div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">Use Back-Up Line with Extra Shift + Prioritize Critical SKUs</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:98%;">
+                    89%
+                </div>
+            </div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">Rescheduling + Short-Term Labor + Stock Rebalancing</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:100%;">
+                    91%
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="chart-card">
+        <h3>Average Service Level by Scenario</h3>
+        
+        <div class="bar-row">
+            <div class="bar-label">Re-prioritize + Transship + SKU Substitution</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:98%;">
+                    94%
+                </div>
+            </div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">Use Back-Up Line with Extra Shift + Prioritize Critical SKUs</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:0%;">
+                    0%
+                </div>
+            </div>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">Rescheduling + Short-Term Labor + Stock Rebalancing</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:100%;">
+                    96%
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    </div>
+    <div class="chart-card">
+        <h3>Scenario Metrics Summary</h3>
+        <table>
+            <tr>
+                <th>Scenario</th>
+                <th>Total SC Cost</th>
+                <th>TO Saved</th>
+                <th>Mitigation Probability</th>
+                <th>Average Service %</th>
+            </tr>
+            
+        <tr>
+            <td>Re-prioritize + Transship + SKU Substitution</td>
+            <td>€36K</td>
+            <td>€220K</td>
+            <td>85%</td>
+            <td>94</td>
+        </tr>
+        
+        <tr>
+            <td>Use Back-Up Line with Extra Shift + Prioritize Critical SKUs</td>
+            <td>€16K</td>
+            <td>€225K</td>
+            <td>89%</td>
+            <td>Not provided</td>
+        </tr>
+        
+        <tr>
+            <td>Rescheduling + Short-Term Labor + Stock Rebalancing</td>
+            <td>€20K</td>
+            <td>€235K</td>
+            <td>91%</td>
+            <td>96</td>
+        </tr>
+        
+        </table>
+    </div>
+    
+
+            <hr>
+
+            <h2>1. Risk Context</h2>
+<p><strong>Risk:</strong> MRDR cluster (MRDR-A, MRDR-B, MRDR-C) faces <strong>critical Out-of-Stock (OOS) risk in Weeks W2–W4</strong> in <strong>Region X</strong> due to a <strong>sudden demand increase</strong> after a major customer activation.</p>
+<p><strong>Constraints / Drivers:</strong></p>
+<ul>
+<li><strong>Line PU2 in C100 is fully loaded</strong>, so standard throughput cannot absorb the demand spike.</li>
+<li><strong>RMPM availability is constrained</strong> because inbound shipments are delayed.</li>
+<li><strong>MRDR-B is prioritized</strong> because it supports a <strong>key promotional event in Week W3</strong>.</li>
+</ul>
+<p><strong>Business objective:</strong> Protect <strong>Region X service</strong> for MRDR-B in <strong>W3</strong>, while reducing OOS risk across W2–W4 with feasible operational actions.</p>
+<hr>
+<h2>2. Recommended Mitigation Scenarios</h2>
+<p>Directional decision-ready options (end-to-end bundled actions):</p>
+<p>1. <strong>Scenario 1 — “Re-prioritize + Transship + SKU Substitution”</strong></p>
+<p>2. <strong>Scenario 2 — “Use Back-Up Line with Extra Shift + Prioritize Critical SKUs”</strong></p>
+<p>3. <strong>Scenario 3 — “Rescheduling + Short-Term Labor + Stock Rebalancing”</strong></p>
+<hr>
+<h2>3. Scenario-wise Explanation</h2>
+<h3>Scenario 1: Re-prioritize + Transship + SKU Substitution</h3>
+<p><strong>What it does (end-to-end):</strong></p>
+<ul>
+<li><strong>PU2 re-prioritizes capacity</strong> to prioritize <strong>MRDR-B and MRDR-A in W2–W3</strong>.</li>
+<li><strong>MRDR-C is deprioritized</strong> and covered via <strong>approved alternate SKU (MRDR-C-alt)</strong>.</li>
+<li><strong>MRDR-B stock is transshipped from Region Y to Region X</strong> to cover <strong>W3 demand</strong>.</li>
+</ul>
+<hr>
+<h3>Scenario 2: Use Back-Up Line with Extra Shift + Prioritize Critical SKUs</h3>
+<p><strong>What it does (end-to-end):</strong></p>
+<ul>
+<li><strong>Activates back-up line PU3</strong> at C100 specifically to produce <strong>MRDR-B</strong>.</li>
+<li><strong>Adds extra shift during W2–W4</strong> to increase capacity.</li>
+<li><strong>PU2 focuses on MRDR-A and MRDR-C</strong>, while <strong>PU3 handles MRDR-B</strong>.</li>
+</ul>
+<hr>
+<h3>Scenario 3: Rescheduling + Short-Term Labor + Stock Rebalancing</h3>
+<p><strong>What it does (end-to-end):</strong></p>
+<ul>
+<li><strong>Reschedules non-critical SKUs from W2–W3 to W5–W6</strong> to free capacity.</li>
+<li>Uses freed PU2 slots to make room for <strong>MRDR-B and MRDR-A in W2–W4</strong>.</li>
+<li>Uses <strong>flex labor</strong> to support extended hours on PU2 during W2–W4.</li>
+<li><strong>Slightly overproduces MRDR-C in W3–W4</strong> to avoid later shortages.</li>
+<li><strong>Rebalances inventory across DCs</strong> to align supply with projected demand timing.</li>
+</ul>
+<hr>
+<h2>4. Pros and Cons for each scenario</h2>
+<h3>Scenario 1 — Pros</h3>
+<ul>
+<li>Strong focus on <strong>W2–W3 prioritization</strong> for <strong>MRDR-B</strong> (including transshipment support for W3).</li>
+<li>Uses <strong>customer-approved SKU substitution</strong> to keep MRDR-C demand covered.</li>
+<li><strong>Highest confidence among options that include transshipment</strong>: mitigation probability <strong>85%</strong>.</li>
+</ul>
+<h3>Scenario 1 — Cons</h3>
+<ul>
+<li><strong>Service risk remains</strong> for MRDR-C even with substitution (<strong>projected service 90%</strong>).</li>
+<li>Uses <strong>transshipment</strong>, which can be exposed to logistics and timing execution risk (especially with constrained inbound conditions).</li>
+<li>Includes <strong>SKU substitution TO loss (€6K)</strong> (commercial impact).</li>
+</ul>
+<hr>
+<h3>Scenario 2 — Pros</h3>
+<ul>
+<li>Direct capacity lift for the priority item: <strong>PU3 dedicated to MRDR-B</strong>.</li>
+<li>Avoids SKU substitution; MRDR-C and MRDR-A handled without alternate SKU reliance.</li>
+<li>Mitigation probability <strong>89%</strong> (higher than Scenario 1).</li>
+</ul>
+<h3>Scenario 2 — Cons</h3>
+<ul>
+<li><strong>SKU-level service impact is not fully provided</strong>, making planner confidence less measurable for MRDR-A/MRDR-C.</li>
+<li>Requires <strong>PU3 activation + extra shift</strong> effort; execution risk if ramping is slower than expected.</li>
+<li>Total SC cost is relatively low (€16K), but service transparency is incomplete.</li>
+</ul>
+<hr>
+<h3>Scenario 3 — Pros</h3>
+<ul>
+<li>Highest mitigation probability <strong>91%</strong> and best overall projected service across the three SKUs:</li>
+<li>MRDR-B <strong>98%</strong>, MRDR-A <strong>96%</strong>, MRDR-C <strong>94%</strong>.</li>
+<li>Avoids substitution; instead uses <strong>capacity reallocation + labor + inventory tactics</strong>.</li>
+<li>Includes inventory rebalance to reduce downstream mismatch.</li>
+</ul>
+<h3>Scenario 3 — Cons</h3>
+<ul>
+<li>Relies on <strong>rescheduling non-critical demand</strong> to <strong>W5–W6</strong>, which can create secondary pressure in later weeks.</li>
+<li>Requires coordination for DC inventory rebalancing; logistics must land cleanly to avoid shifting problems.</li>
+<li>Requires <strong>flex labor</strong> availability for W2–W4 extended operations.</li>
+</ul>
+<hr>
+<h2>5. KPI Impact for each scenario</h2>
+<p>(As provided in scenario details)</p>
+<h3>Scenario 1 KPI Impact (Projected Service)</h3>
+<ul>
+<li><strong>MRDR-B:</strong> <strong>98%</strong></li>
+<li><strong>MRDR-A:</strong> <strong>95%</strong></li>
+<li><strong>MRDR-C:</strong> <strong>90%</strong> (through substitution)</li>
+</ul>
+<p><strong>TO Saved:</strong> <strong>€220K</strong></p>
+<hr>
+<h3>Scenario 2 KPI Impact</h3>
+<ul>
+<li><strong>Exact SKU-level service percentages:</strong> <strong>Not provided</strong></li>
+<li><strong>TO Saved:</strong> <strong>€225K</strong></li>
+</ul>
+<hr>
+<h3>Scenario 3 KPI Impact (Projected Service)</h3>
+<ul>
+<li><strong>MRDR-B:</strong> <strong>98%</strong></li>
+<li><strong>MRDR-A:</strong> <strong>96%</strong></li>
+<li><strong>MRDR-C:</strong> <strong>94%</strong></li>
+</ul>
+<p><strong>TO Saved:</strong> <strong>€235K</strong></p>
+<hr>
+<h2>6. Cost Impact for each scenario</h2>
+<p>(As provided)</p>
+<h3>Scenario 1 Cost</h3>
+<ul>
+<li>PU2 changeover cost: <strong>€12K</strong></li>
+<li>Transshipment cost: <strong>€8K</strong></li>
+<li>Substitution TO loss due to MRDR-C-alt: <strong>€6K</strong></li>
+<li><strong>Total SC Cost:</strong> <strong>€36K</strong></li>
+</ul>
+<hr>
+<h3>Scenario 2 Cost</h3>
+<ul>
+<li>Extra shift labor and setup at PU3: <strong>€16K</strong></li>
+<li><strong>Total SC Cost:</strong> <strong>€16K</strong></li>
+</ul>
+<hr>
+<h3>Scenario 3 Cost</h3>
+<ul>
+<li>Flex labor: <strong>€10K</strong></li>
+<li>Stock rebalancing logistics: <strong>€6K</strong></li>
+<li><strong>Total SC Cost:</strong> <strong>€20K</strong></li>
+</ul>
+<hr>
+<h2>7. Trade-offs for each scenario</h2>
+<h3>Scenario 1 Trade-offs</h3>
+<ul>
+<li><strong>Lower MRDR-C service (90%)</strong> in exchange for protecting <strong>MRDR-B and MRDR-A in W2–W3</strong>.</li>
+<li><strong>Higher cost (€36K)</strong> driven by <strong>transshipment + changeovers + substitution impact</strong>.</li>
+<li>Can protect W3 via transshipment, but depends on transport execution.</li>
+</ul>
+<h3>Scenario 2 Trade-offs</h3>
+<ul>
+<li>Potentially strong service protection for <strong>MRDR-B</strong> (PU3 dedicated + extra shift), but <strong>MRDR-A/MRDR-C service visibility is missing</strong>.</li>
+<li>Lower cost than Scenario 1 (<strong>€16K</strong>) but execution depends on PU3 activation readiness and shift effectiveness.</li>
+</ul>
+<h3>Scenario 3 Trade-offs</h3>
+<ul>
+<li>Best overall balance of <strong>service coverage and mitigation probability</strong> (up to <strong>91%</strong>).</li>
+<li>Requires <strong>rescheduling</strong> non-critical demand to later weeks (risk of shifting constraints to <strong>W5–W6</strong>).</li>
+<li>Depends on <strong>flex labor and DC rebalancing</strong> execution quality.</li>
+</ul>
+<hr>
+<h2>8. Scenario Comparison Table</h2>
+<table>
+<tr><th>Item</th><th>Scenario 1: Re-prioritize + Transship + SKU Substitution</th><th>Scenario 2: Use Back-Up Line with Extra Shift + Prioritize Critical SKUs</th><th>Scenario 3: Rescheduling + Short-Term Labor + Stock Rebalancing</th></tr>
+<tr><td>Primary intent</td><td>Protect W2–W3 via PU2 priority + cover W3 via transship; substitute MRDR-C</td><td>Increase capacity using PU3 + extra shift; dedicate PU3 to MRDR-B</td><td>Free PU2 capacity by rescheduling; use flex labor; rebalance stock</td></tr>
+<tr><td>Mitigation Probability</td><td><strong>85%</strong></td><td><strong>89%</strong></td><td><strong>91%</strong></td></tr>
+<tr><td>MRDR-B projected service</td><td><strong>98%</strong></td><td>Not provided</td><td><strong>98%</strong></td></tr>
+<tr><td>MRDR-A projected service</td><td><strong>95%</strong></td><td>Not provided</td><td><strong>96%</strong></td></tr>
+<tr><td>MRDR-C projected service</td><td><strong>90%</strong> (via substitution)</td><td>Not provided</td><td><strong>94%</strong></td></tr>
+<tr><td>TO Saved</td><td><strong>€220K</strong></td><td><strong>€225K</strong></td><td><strong>€235K</strong></td></tr>
+<tr><td>Total SC Cost</td><td><strong>€36K</strong></td><td><strong>€16K</strong></td><td><strong>€20K</strong></td></tr>
+<tr><td>Key execution dependencies</td><td>Transshipment timing; substitution handling</td><td>PU3 activation ramp; extra shift delivery</td><td>Rescheduling accuracy; flex labor availability; DC rebalancing</td></tr>
+</table>
+<hr>
+<h2>9. Final Recommendation</h2>
+<p><strong>Recommended scenario (directional): Scenario 3 — “Rescheduling + Short-Term Labor + Stock Rebalancing.”</strong></p>
+<p><strong>Why:</strong> It delivers the <strong>highest mitigation probability (91%)</strong>, best overall projected service coverage (<strong>MRDR-B 98%, MRDR-A 96%, MRDR-C 94%</strong>), and the <strong>highest TO saved (€235K)</strong> with moderate cost (<strong>€20K</strong>).</p>
+<p><strong>Important:</strong> This recommendation is <strong>directional</strong> and should be <strong>validated through Kinaxis planning simulation</strong> before execution.</p>
+<hr>
+<h2>10. Planner Decision Guidance (What to do next)</h2>
+<p>1. <strong>Run Kinaxis simulation</strong> for <strong>Scenario 3</strong> across <strong>W2–W6</strong> to ensure:</p>
+<ul>
+<li>OOS risk is eliminated specifically in <strong>W2–W4 (Region X)</strong>.</li>
+<li><strong>Rescheduled demand</strong> to <strong>W5–W6</strong> does not create a new constraint or service failure.</li>
+</ul>
+<p>2. In parallel, prepare contingency assessment using:</p>
+<ul>
+<li><strong>Scenario 2</strong> if PU3 activation and extra shift are confirmed quickly and MRDR-B service is the critical single KPI.</li>
+<li><strong>Scenario 1</strong> only if substitution is required operationally and transshipment lanes are reliable, noting <strong>MRDR-C service (90%)</strong>.</li>
+</ul>
+<hr>
+<h2>11. Data Gaps / Assumptions</h2>
+<ul>
+<li><strong>Scenario 2:</strong> Exact SKU-level projected service percentages (for MRDR-A and MRDR-C) are <strong>Not provided</strong>.</li>
+<li><strong>All scenarios:</strong> No explicit <strong>week-by-week</strong> service curve for each SKU in <strong>W2 vs W3 vs W4</strong> is provided—only projected service/TO summary.</li>
+<li><strong>Cost scope:</strong> “Total SC Cost” reflects provided components only; broader indirect impacts (e.g., additional expediting beyond transshipment, overtime premiums beyond flex labor) are <strong>Not provided</strong>.</li>
+<li><strong>Mitigation Probability meaning:</strong> Probability definition is not provided (e.g., model basis/time horizon), so it is treated as the scenario’s given confidence metric.</li>
+<li><strong>Operational feasibility assumptions:</strong> PU3 activation (Scenario 2), flex labor capacity (Scenario 3), transshipment execution (Scenario 1), and substitution handling (Scenario 1) are assumed feasible per planning inputs—final confirmation should be included in Kinaxis validation.</li>
+</ul>
+        </div>
+
+        <div class="footer">
+            Generated by the autonomous AI-powered testing and validation framework.
+        </div>
+    </div>
+</body>
+</html>

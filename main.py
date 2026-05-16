@@ -1,36 +1,16 @@
-import os
-from pathlib import Path
-from dotenv import load_dotenv
-from openai import AzureOpenAI
+"""
+Entry point for generating mitigation outputs.
 
-# Load environment variables
-BASE_DIR = Path(__file__).resolve().parent
-ENV_PATH = BASE_DIR / ".env"
-load_dotenv(dotenv_path=ENV_PATH, override=True)
+This script is kept lightweight. It leverages the modular ``mitigation_agent``
+module to construct an agent based on environment variables and system prompt.
+Running this file directly will generate an output for the hard-coded
+``MITIGATION_INPUT``. To build a more complex application (e.g. with user
+input or integrations), import ``load_agent_from_env`` and ``MitigationAgent``
+from ``mitigation_agent.py``.
+"""
 
-api_key = os.getenv("AZURE_OPENAI_API_KEY")
-endpoint = os.getenv("AZURE_OPENAI_ENDPOINT")
-api_version = os.getenv("AZURE_OPENAI_API_VERSION")
-model = os.getenv("AZURE_OPENAI_MODEL")
-
-# Basic environment validation
-if not api_key:
-    raise ValueError("AZURE_OPENAI_API_KEY is missing from .env file")
-
-if not endpoint:
-    raise ValueError("AZURE_OPENAI_ENDPOINT is missing from .env file")
-
-if not api_version:
-    raise ValueError("AZURE_OPENAI_API_VERSION is missing from .env file")
-
-if not model:
-    raise ValueError("AZURE_OPENAI_MODEL is missing from .env file")
-
-client = AzureOpenAI(
-    api_key=api_key,
-    azure_endpoint=endpoint,
-    api_version=api_version
-)
+from mitigation_agent import load_agent_from_env
+from report_formatter import save_pretty_report
 
 MITIGATION_INPUT = """
 The MRDR cluster consisting of MRDR-A, MRDR-B, and MRDR-C is facing critical OOS risk in Weeks W2-W4 due to a sudden demand increase in Region X following a major customer activation.
@@ -153,17 +133,25 @@ Very important rules:
 """
 
 def generate_mitigation_output(input_text: str) -> str:
-    response = client.responses.create(
-        model=model,
-        instructions=SYSTEM_PROMPT,
-        input=input_text
-    )
+    """Generates a mitigation output using a mitigation agent loaded from the environment.
 
-    return response.output_text
+    This function instantiates an agent via ``load_agent_from_env`` and
+    delegates the generation to it. It is provided for backward compatibility
+    with existing code that imports ``generate_mitigation_output``.
+    """
+    agent = load_agent_from_env(SYSTEM_PROMPT)
+    return agent.generate(input_text)
 
 
 if __name__ == "__main__":
-    final_output = generate_mitigation_output(MITIGATION_INPUT)
+    agent = load_agent_from_env(SYSTEM_PROMPT)
+    final_output = agent.generate(MITIGATION_INPUT)
 
     print("\n========== MITIGATION AGENT OUTPUT ==========\n")
     print(final_output)
+
+    save_pretty_report(
+        report_text=final_output,
+        mitigation_input=MITIGATION_INPUT,
+        output_dir="outputs"
+    )
