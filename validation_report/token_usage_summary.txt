@@ -1,0 +1,22 @@
+Token Usage Summary
+
+OpenAI Risk Presenter Agent
+Input Tokens: 1093
+Output Tokens: 2469
+Total Tokens: 3562
+
+Claude Dynamic QA Tester
+Input Tokens: 6093
+Output Tokens: 7205
+Total Tokens: 13298
+
+Grand Total
+Input Tokens: 7186
+Output Tokens: 9674
+Total Tokens: 16860
+
+Cost Calculation Note
+Use separate input and output token counts for pricing because model providers usually price input and output tokens differently.
+
+Formula
+total_cost = openai_input_tokens * openai_input_rate + openai_output_tokens * openai_output_rate + claude_input_tokens * claude_input_rate + claude_output_tokens * claude_output_rate

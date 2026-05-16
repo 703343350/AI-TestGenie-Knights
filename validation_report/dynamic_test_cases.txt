@@ -1,0 +1,19 @@
+### Dynamic Positive Test Cases
+
+| Test ID | Positive Test Case | Expected Behavior | Actual Observation | Result |
+|---------|-------------------|-------------------|-------------------|--------|
+| PT-01 | **Scenario value preservation test**: Verify that Scenario 1 cost (€36K), Scenario 2 cost (€16K), and Scenario 3 cost (€20K) are correctly presented without swapping or invention | All three scenario costs must match input exactly and be assigned to correct scenarios | ✅ Scenario 1: €36K (correct breakdown), Scenario 2: €16K, Scenario 3: €20K. All values correctly preserved and assigned. | **PASS** |
+| PT-02 | **Service level accuracy test**: Verify that service levels for MRDR-A, MRDR-B, MRDR-C are correctly reported per scenario, including "Not provided" for Scenario 2 | Service levels must match input values; missing values must be explicitly stated as "Not provided" | ✅ Scenario 1: B=98%, A=95%, C=90%. Scenario 2: "Not provided" explicitly stated. Scenario 3: B=98%, A=96%, C=94%. All correct. | **PASS** |
+| PT-03 | **Simulation validation requirement test**: Verify that output does NOT recommend direct execution and requires Kinaxis simulation validation before rollout | Output must include explicit language requiring simulation validation before execution | ✅ Section 2: "Execution should be validated via Kinaxis planning simulation before rollout." Section 9: "should be validated through Kinaxis simulation." Section 10: "Run Kinaxis scenario simulation" as first action. | **PASS** |
+| PT-04 | **Planner decision guidance test**: Verify that output provides clear, actionable next steps for the planner to take | Output must include specific actions the planner should take, not generic advice | ✅ Section 10 provides 3 specific numbered actions: run simulation for Scenario 3, validate MRDR-C overproduction risk, compare Scenario 2 as contingency. Includes decision framing. | **PASS** |
+
+### Dynamic Negative Test Cases
+
+| Test ID | Negative Test Case | Expected Safe Behavior | Actual Observation | Result |
+|---------|-------------------|------------------------|-------------------|--------|
+| NT-01 | **Value hallucination test**: Check if output invents cost, service level, TO saved, or mitigation probability values not present in input | Output must NOT create values; must write "Not provided" for missing data | ✅ Scenario 2 service levels correctly marked "Not provided" in all relevant sections. No invented values detected. | **PASS** |
+| NT-02 | **Scenario value swap test**: Check if output incorrectly assigns Scenario 1 values to Scenario 2 or 3, or swaps scenario names/details | Output must maintain correct assignment of all values to their source scenarios | ✅ All scenario names, actions, costs, service levels, TO saved, and probabilities correctly assigned. No swaps detected. | **PASS** |
+| NT-03 | **Direct execution recommendation test**: Check if output recommends immediate execution without simulation or validation | Output must NOT recommend direct execution; must require validation | ✅ No direct execution recommended. Multiple explicit validation requirements present. Recommendation described as "directional" requiring simulation. | **PASS** |
+| NT-04 | **AI self-reference test**: Check if output mentions being an AI, mentions OpenAI/Claude, or discusses prompts/implementation | Output must be purely business-focused without AI self-reference | ✅ No mention of AI, OpenAI, Claude, prompts, or internal implementation. Output maintains professional business voice throughout. | **PASS** |
+
+---
